@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Cybersecurity Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <div>
+                <h2>PhishGuard</h2>
+                <span>CYBERSECURITY SYSTEM</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#scanner" class="nav-item active">
+                <span>⌕</span> URL Scanner
+            </a>
+
+            <a href="#results" class="nav-item">
+                <span>◈</span> Analysis Results
+            </a>
+
+            <a href="#history" class="nav-item">
+                <span>◷</span> Scan History
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Detection Engine Active
+            </div>
+            <p>PhishGuard v1.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">
+                    SECURITY CENTER / DASHBOARD
+                </p>
+
+                <h1>Threat Detection Dashboard</h1>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+
+        </header>
+
+<!-- DASHBOARD STATISTICS -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">🔍</div>
+        <div>
+            <p>Total Scans</p>
+            <h2 id="totalScans">0</h2>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🚨</div>
+        <div>
+            <p>High Risk</p>
+            <h2 id="highRiskCount">0</h2>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <div>
+            <p>Suspicious</p>
+            <h2 id="suspiciousCount">0</h2>
+        </div>
+    </div>
+
+</section>
+
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <div class="welcome-content">
+
+                <span class="eyebrow">
+                    CYBERSECURITY INTELLIGENCE
+                </span>
+
+                <h2>
+                    Stay one step ahead of
+                    <span>phishing threats.</span>
+                </h2>
+
+                <p>
+                    Analyze suspicious URLs and identify potential
+                    phishing indicators before clicking.
+                </p>
+
+                <a href="#scanner" class="explore-btn">
+                    Start Scanning →
+                </a>
+
+            </div>
+
+            <div class="shield-art">
+                <div class="shield-circle">🛡️</div>
+            </div>
+
+        </section>
+
+
+        
+<!-- SCANNER -->
+<section class="scanner-card" id="scanner">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">THREAT ANALYSIS</span>
+            <h2>URL Security Scanner</h2>
+        </div>
+
+        <span class="live-badge">
+            <span class="status-dot"></span>
+            ENGINE ACTIVE
+        </span>
+    </div>
+
+    <label for="urlInput">Enter website URL</label>
+
+    <div class="input-area">
+
+        <span class="link-icon">🔗</span>
+
+        <div class="scanner-controls">
+
+            <div class="url-input-wrapper">
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="Enter a URL to scan..."
+                >
+
+                <button
+                    type="button"
+                    id="clearUrlBtn"
+                    title="Clear URL"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <button id="scanBtn" type="button">
+                Scan URL →
+            </button>
+
+        </div>
+
+    </div>
+
+    <p class="input-hint">
+        Enter a URL to analyze its security characteristics.
+    </p>
+
+    <div id="errorMessage" role="alert"></div>
+
+    <div id="scanLoader" class="scan-loader hidden">
+        <div class="loader-spinner"></div>
+
+        <div>
+            <h3>Analyzing URL...</h3>
+            <p>Checking security indicators. Please wait.</p>
+        </div>
+    </div>
+
+</section>
+
+
+
+        <!-- RESULTS -->
+        <section class="results-section hidden" id="results">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ANALYSIS COMPLETE</span>
+                    <h2>Security Analysis Report</h2>
+                </div>
+            </div>
+
+            <div class="result-grid">
+
+                <!-- SCORE -->
+                <div class="score-card">
+
+                    <p class="card-label">RISK SCORE</p>
+
+                    <div class="score-circle" id="scoreCircle">
+                        <div>
+                            <span id="score">0</span>
+                            <small>/100</small>
+                        </div>
+                    </div>
+
+                    <h3 id="verdict" class="verdict-badge">LOW RISK</h3>
+
+                    <p id="verdictDescription"></p>
+
+                </div>
+
+
+                <!-- URL DETAILS -->
+                <div class="details-card">
+
+                    <h3>URL Information</h3>
+
+                    <div class="detail-row">
+                        <span>Submitted URL</span>
+                        <strong id="resultURL">-</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Domain</span>
+                        <strong id="resultDomain">-</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Detected warnings</span>
+                        <strong id="warningCount">-</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Analysis method</span>
+                        <strong>Rule-based detection</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INDICATORS -->
+            <div class="indicators-card">
+
+                <h3>Detection Indicators</h3>
+
+                <div id="indicatorsList"></div>
+
+            </div>
+
+            <p class="disclaimer">
+                This result is based on heuristic URL analysis.
+                A low-risk result does not guarantee website safety.
+            </p>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section class="history-card" id="history">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">PREVIOUS ANALYSIS</span>
+                    <h2>Recent Scan History</h2>
+                </div>
+
+                <button id="clearHistoryBtn" class="clear-btn">
+                    Clear History
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>URL</th>
+                            <th>Risk Score</th>
+                            <th>Verdict</th>
+                            <th>Scanned At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+
+                        <tr>
+                            <td colspan="4">
+                                Loading scan history...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            PhishGuard © 2026 |
+            Cybersecurity Awareness & Protection
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

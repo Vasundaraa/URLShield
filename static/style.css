@@ -1,0 +1,966 @@
+
+/* ==============================
+   1. GLOBAL SETTINGS
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #090b18;
+    --sidebar: #0e1022;
+    --card: #14172d;
+    --border: #272b49;
+    --purple: #9b70ff;
+    --blue: #548cff;
+    --text: #f4f3ff;
+    --muted: #9296b5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+
+/* ==============================
+   2. DASHBOARD LAYOUT
+================================ */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   3. SIDEBAR
+================================ */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    font-size: 25px;
+}
+
+.logo h2 {
+    font-size: 20px;
+}
+
+.logo span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.menu-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: linear-gradient(
+        90deg,
+        rgba(155, 112, 255, 0.2),
+        rgba(84, 140, 255, 0.08)
+    );
+    color: white;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.sidebar-bottom p {
+    margin-top: 15px;
+}
+
+
+/* ==============================
+   4. STATUS INDICATORS
+================================ */
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #48df9b;
+    box-shadow: 0 0 10px #48df9b;
+    margin-right: 7px;
+}
+
+.system-status {
+    color: #48df9b;
+}
+
+
+/* ==============================
+   5. MAIN CONTENT
+================================ */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 45px;
+}
+
+
+/* ==============================
+   6. TOP HEADER
+================================ */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.breadcrumb,
+.eyebrow {
+    color: var(--purple);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+.top-status {
+    color: #48df9b;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   7. RESPONSIVE LAYOUT
+================================ */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+}
+
+/* ==============================
+   8. WELCOME BANNER
+================================ */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 230px;
+    padding: 35px 40px;
+    margin-bottom: 30px;
+    border: 1px solid #38305e;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        #21183f,
+        #171c3e,
+        #10294b
+    );
+}
+
+.welcome-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    margin: 15px 0 10px;
+    line-height: 1.3;
+}
+
+.welcome h2 span {
+    color: #a98aff;
+}
+
+.welcome p {
+    color: #b8bdd6;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, var(--purple), var(--blue));
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #7552c966;
+}
+
+.shield-art {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+        circle,
+        #7552c955,
+        transparent 70%
+    );
+}
+
+.shield-circle {
+    font-size: 85px;
+    filter: drop-shadow(0 0 20px #9870ff);
+}
+
+
+/* ==============================
+   9. COMMON SECTION STYLES
+================================ */
+
+.scanner-card,
+.history-card,
+.score-card,
+.details-card,
+.indicators-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.scanner-card {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-top: 8px;
+}
+
+.live-badge {
+    color: #48df9b;
+    font-size: 11px;
+    border: 1px solid #27694f;
+    background: #123426;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+
+/* ==============================
+   10. URL INPUT
+================================ */
+
+.scanner-card label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #c6c8df;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0b0e20;
+    border: 1px solid #34395d;
+    border-radius: 10px;
+    padding: 8px 10px 8px 15px;
+    transition: 0.3s;
+}
+
+.input-area:focus-within {
+    border-color: var(--purple);
+    box-shadow: 0 0 15px #9b70ff33;
+}
+
+.link-icon {
+    font-size: 18px;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+.input-area input::placeholder {
+    color: #777d9e;
+}
+
+#scanBtn {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(120deg, var(--purple), var(--blue));
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#scanBtn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+#scanBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.input-hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+#errorMessage {
+    color: #ff7777;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* ==============================
+   11. RESPONSIVE WELCOME + SCANNER
+================================ */
+
+@media (max-width: 700px) {
+
+    .welcome {
+        padding: 25px;
+        min-height: auto;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .shield-art {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .input-area {
+        flex-wrap: wrap;
+    }
+
+    .input-area input {
+        width: 70%;
+    }
+
+    #scanBtn {
+        width: 100%;
+    }
+}
+
+/* =================================
+   12. RESULTS SECTION
+================================= */
+
+.results-section {
+    margin-bottom: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.results-section > .section-heading {
+    margin-bottom: 20px;
+}
+
+
+/* Result cards side by side */
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.score-card,
+.details-card {
+    min-width: 0;
+    min-height: 230px;
+    padding: 25px;
+    background: linear-gradient(145deg, #171a35, #111429);
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =================================
+   13. RISK SCORE GAUGE
+================================= */
+
+.score-circle {
+    width: 135px;
+    height: 135px;
+    margin: 20px auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+
+    background: conic-gradient(
+        var(--purple) 0deg,
+        var(--blue) 0deg,
+        #292d4b 0deg
+    );
+
+    position: relative;
+}
+
+.score-circle::before {
+    content: "";
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: #14172d;
+}
+
+.score-circle > div {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.score-circle #score {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.score-circle small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.score-card h3 {
+    text-align: center;
+    font-size: 18px;
+    color: #48df9b;
+    letter-spacing: 1px;
+}
+
+#verdictDescription {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+/* =================================
+   14. URL INFORMATION
+================================= */
+
+.details-card h3,
+.indicators-card h3 {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+    color: #e3e4fa;
+}
+
+
+/* =================================
+   15. DETECTION INDICATORS
+================================= */
+
+.indicators-card {
+    margin-bottom: 12px;
+}
+
+#indicatorsList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#indicatorsList > div,
+#indicatorsList > p,
+#indicatorsList > li {
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #101329;
+    color: #d8daef;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 2px 30px;
+}
+
+
+/* =================================
+   16. SCAN HISTORY
+================================= */
+
+.history-card {
+    margin-bottom: 25px;
+}
+
+.clear-btn {
+    border: 1px solid #633c65;
+    background: #291a36;
+    color: #e7a4e8;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.clear-btn:hover {
+    background: #48264e;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+    text-align: left;
+}
+
+thead {
+    background: #1b1e39;
+}
+
+th {
+    color: #aeb2d2;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+th,
+td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    color: #d5d7ed;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #1b1e38;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =================================
+   17. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =================================
+   18. RESPONSIVE RESULTS
+================================= */
+
+@media (max-width: 850px) {
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .score-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .scanner-card,
+    .history-card,
+    .score-card,
+    .details-card,
+    .indicators-card {
+        padding: 18px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+
+    .clear-btn {
+        width: 100%;
+    }
+}
+
+/* =================================
+   19. DASHBOARD STATISTICS
+================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: linear-gradient(145deg, #171a35, #111429);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #292044;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+}
+
+@media (max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   20. SCANNING ANIMATION
+================================= */
+
+.scan-loader {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    padding: 18px;
+    background: #171a35;
+    border: 1px solid #55418a;
+    border-radius: 12px;
+    animation: fadeIn 0.3s ease;
+}
+
+.loader-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #34395d;
+    border-top-color: var(--purple);
+    border-right-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+.scan-loader h3 {
+    font-size: 14px;
+    color: #c5aaff;
+    margin-bottom: 5px;
+}
+
+.scan-loader p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* URL INPUT CLEAR BUTTON */
+
+.url-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.url-input-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+#clearUrlBtn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: transparent;
+    border: none;
+    color: var(--muted);
+
+    font-size: 23px;
+    cursor: pointer;
+
+    display: none;
+    transition: color 0.2s ease;
+}
+
+#clearUrlBtn:hover {
+    color: #ff626f;
+}
+
+#clearUrlBtn.visible {
+    display: block;
+}
+
+/* SCANNER INPUT AND BUTTON ALIGNMENT */
+
+.scanner-controls {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+.url-input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.url-input-wrapper input {
+    width: 100%;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 0 45px 0 16px;
+}
+
+#clearUrlBtn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 23px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+}
+
+#clearUrlBtn.visible {
+    display: block;
+}
+
+#clearUrlBtn:hover {
+    color: #ff626f;
+}
+
+.scanner-controls #scanBtn {
+    height: 52px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .scanner-controls {
+        flex-direction: column;
+    }
+
+    .scanner-controls #scanBtn {
+        width: 100%;
+    }
+}
