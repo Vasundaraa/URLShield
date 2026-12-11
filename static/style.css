@@ -964,3 +964,9 @@ footer {
         width: 100%;
     }
 }
+/* NO RISK VERDICT */
+.verdict-none {
+    background: rgba(72, 223, 155, 0.15);
+    color: #48df9b;
+    border: 1px solid #48df9b;
+}

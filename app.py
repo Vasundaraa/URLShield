@@ -270,6 +270,8 @@ def analyze_url(raw_url):
     elif score >= 30:
 
         verdict = "SUSPICIOUS"
+    elif score==0:
+        verdict="SAFE"
 
     else:
 

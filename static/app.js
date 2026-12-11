@@ -111,14 +111,18 @@ function displayResults(data) {
 verdict.classList.remove(
     "verdict-low",
     "verdict-suspicious",
-    "verdict-high"
+    "verdict-high",
+    "verdict-none"
 );
 
 if (data.score >= 60) {
     verdict.classList.add("verdict-high");
 } else if (data.score >= 30) {
     verdict.classList.add("verdict-suspicious");
-} else {
+} else if (data.score == 0) {
+    verdict.classList.add("verdict-none");
+}
+else{
     verdict.classList.add("verdict-low");
 }
     const description = document.getElementById("verdictDescription");
@@ -292,8 +296,11 @@ document.getElementById("suspiciousCount").textContent =
                 verdictCell.style.color = "#ff626f";
             } else if (scan.score >= 30) {
                 verdictCell.style.color = "#ffbd59";
-            } else {
+            } else if (scan.score == 0) {
                 verdictCell.style.color = "#48df9b";
+            }
+            else{
+                verdictCell.style.color = "#9b70ff";
             }
 
             row.appendChild(urlCell);
