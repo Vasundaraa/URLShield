@@ -1,6 +1,6 @@
-# 🛡️ PhishGuard – Phishing URL Detector
+# 🛡️ URLShield – Phishing URL Detector
 
-PhishGuard is a web-based phishing URL detection system built using Python Flask. It analyzes submitted URLs using rule-based security checks and assigns a risk score to help identify potentially suspicious websites.
+URLShield is a web-based phishing URL detection system built using Python Flask. It analyzes submitted URLs using rule-based security checks and assigns a risk score to help identify potentially suspicious websites.
 
 ## ✨ Features
 
@@ -28,7 +28,7 @@ PhishGuard is a web-based phishing URL detection system built using Python Flask
 ## 📂 Project Structure
 
 ```text
-PhishGuard/
+URLShield/
 │
 ├── app.py
 ├── requirements.txt
@@ -49,13 +49,13 @@ PhishGuard/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Vasundaraa/PhishGuard.git
+git clone https://github.com/Vasundaraa/URLShield.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd PhishGuard
+cd URLShield
 ```
 
 ### 3. Create a virtual environment
@@ -95,7 +95,7 @@ http://127.0.0.1:5000/
 ## 🔍 How It Works
 
 1. Enter a website URL into the scanner.
-2. PhishGuard validates and analyzes the submitted URL.
+2. URLShield validates and analyzes the submitted URL.
 3. Rule-based checks identify potentially suspicious characteristics.
 4. A risk score is calculated using the detected indicators.
 5. The application classifies the URL into a risk category.
@@ -103,7 +103,7 @@ http://127.0.0.1:5000/
 
 ## ⚠️ Disclaimer
 
-PhishGuard uses heuristic, rule-based URL analysis. It does not provide a guarantee that a website is safe or malicious, and it does not replace professional threat-intelligence services.
+URLShield uses heuristic, rule-based URL analysis. It does not provide a guarantee that a website is safe or malicious, and it does not replace professional threat-intelligence services.
 
 A Low Risk result does not guarantee that a website is safe. Always exercise caution when visiting unfamiliar websites.
 
